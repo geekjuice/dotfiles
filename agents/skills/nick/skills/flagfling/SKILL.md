@@ -89,6 +89,9 @@ branch, title `🚩 Remove <Flag> [definition]`, draft.
 - `yarn --cwd=backend typecheck`. It's silent on success; the exit code is the evidence. If the frontend
   was touched: `yarn --cwd=frontend compile`.
 - `yarn --cwd=<pkg> exec eslint <files>` and `yarn exec oxfmt --check --ignore-path .oxfmtignore <files>`.
+- Pipe the PR's whole diff (`git diff --no-ext-diff <its merge-base>`, uncommitted edits included) into
+  `python3 ~/.claude/skills/nick/skills/review/scripts/gate-scan.py`. A deleted off-path test is an
+  expected hit: name each in one line. Any other hit is a question for Nick before the PR opens.
 - One independent `code-reviewer` (sonnet) pass on the diff: leftover references and prose, on-path
   equivalence, unused imports, tests that still prove their names.
 

@@ -209,7 +209,7 @@ Call out separately, because these are the findings a status dump hides:
 - Issues where the label and the linkage disagree (§4).
 - Anything idle >90 human-days that is nonetheless `READY` — either it doesn't matter or it's been forgotten, and both deserve a decision.
 
-End with the handoff, so triage turns into work in one keystroke: `/nick:investifix #412` for a `READY` issue, `/nick:prcheck` when `IN_REVIEW` dominates the list. Suggest; never run them.
+End with the handoff, so triage turns into work in one keystroke: `/nick:go #412` for a `READY` issue, `/nick:prcheck` when `IN_REVIEW` dominates the list. Suggest; never run them.
 
 Flag confidence honestly: label mapping, linked PRs, and dependency state are verified from the API; agent readings of code relevance, scoping, and effort are not independently confirmed. Say which is which. Follow the Voice rules in `~/.claude/CLAUDE.md`.
 

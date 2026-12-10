@@ -241,7 +241,7 @@ Same voice rules as the body: no filler, no hedging, no AI slop.
 - **Extra sections.** No "Known gaps", "Not in this PR", "Follow-ups", "Completed", "Goal",
   or rollout recipes. The body is the template's sections and nothing else; the rest goes
   in chat. Same for issue bodies you draft.
-- **Edits from outside this skill.** Any `gh pr edit --body` from investifix, a QA pass, or
+- **Edits from outside this skill.** Any `gh pr edit --body` from `/nick:go`, a QA pass, or
   a restack re-applies this list and the step-6 length ceiling before pushing, and
   keeps media, tables, and code blocks per step 7.
 
@@ -279,7 +279,23 @@ Post-merge: <ops tool, backfill, flag enable, issue to close — or `none`>
 Revertable: <yes/no + why>
 ```
 
+Tag each regression surface with how you checked it: `read`, `traced`, `ran`, or `live`. A surface
+that was only `read` also goes under Not checked.
+
 Never omit it and never wait to be asked — "is this safe to merge, no regressions?" is
 the next thing you will be asked otherwise. The same block closes any later turn that
 leaves the PR changed (a CI fix, a cleanup push, a body edit); if the change was
 cosmetic, say so and carry the prior verdict forward by name instead of re-deriving it.
+
+If nothing in this session is watching the PR, end with one line after the verdict:
+`Say "watch it" and I'll watch the checks and fix what fails.` When a surface is only `read`, the
+same line also offers `"prove it"` to run the blast radius.
+
+- "watch it" → run `python3 ~/.claude/skills/nick/skills/pr/scripts/pr-wait.py <n>` in the
+  background. It exits on the next check result, review, comment or push. On `checks failed`, run
+  `oh-my-claudecode:fix-ci` on it. Before each push, pipe what the push would add
+  (`git diff --no-ext-diff @{u}`) into `python3 ~/.claude/skills/nick/skills/review/scripts/gate-scan.py`: a hit is a question for
+  Nick, not a push. On a review or comment, say who in
+  one line. Then run it again, until `checks passed`, `merged`, `closed` or `timeout`. Never merge, and
+  never reply to a person's comment.
+- "prove it" → run `nick:blast-radius` on the PR, then reissue the verdict.

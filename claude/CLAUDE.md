@@ -77,6 +77,10 @@ Say "setup omc" or run `/oh-my-claudecode:omc-setup`.
 ## Skill Conflicts
 On a name collision, prefer `nick:` skills, then other plugins, then `oh-my-claudecode:`. `/review` and `/code-review` mean the `nick:` versions.
 
+When a step says to load or run another plugin's skill (`ponytail:*`, `oh-my-claudecode:*`), use the Skill tool. Not installed? Do the step without it and say so once.
+
+Don't hand me a skill name to learn. Run the one that fits yourself. Offer a reply word first when it costs real time, or when it pushes, posts, or changes a PR. A step the skill you're running already calls for needs no offer.
+
 ## Personal Conventions
 
 Code:
@@ -115,6 +119,8 @@ Ship the smallest change that fully solves the problem.
 
 ## Completion
 End every task with one of: DONE (verified) / DONE_WITH_CONCERNS (+ the risk) / BLOCKED (+ why) / NEEDS_CONTEXT (+ the question).
+- "Verified" names its evidence: read, traced, ran, or live. An inconclusive or wrong-surface check is not a pass.
+- A test run passes on the runner's count line, not exit 0. Zero tests ran is a failure.
 
 ## Voice
 Applies to everything: chat, reports, PR and commit messages, code comments, docs. When a skill generates prose for a human, de-slop it before finishing. Same rules, every fact intact.

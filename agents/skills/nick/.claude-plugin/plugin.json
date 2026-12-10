@@ -1,7 +1,7 @@
 {
   "name": "nick",
-  "description": "Nick's personal skills — review, pr, prcheck, issuecheck, summarize, investifix, spotlight, revive, retro — namespaced under nick:.",
-  "version": "1.4.0",
+  "description": "Nick's personal skills — review, pr, prcheck, issuecheck, summarize, go, spotlight, revive, retro — namespaced under nick:.",
+  "version": "1.5.0",
   "author": {
     "name": "Nicholas Hwang"
   }

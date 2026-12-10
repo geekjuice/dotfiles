@@ -1,6 +1,6 @@
 ---
 user-invocable: true
-description: Rebase the current branch onto the latest base (develop/main/master, whichever this repo uses), resolve conflicts, and optionally restack a stack of PRs and force-push. Use for "rebase with latest develop", "rebase on main", "restack", "rebase #N and repush".
+description: "Rebase the current branch onto the latest base (develop/main/master, whichever this repo uses), resolve conflicts, and optionally restack a stack of PRs and force-push. Checks that a stale branch is still worth keeping before rebasing it. Never merges or closes a PR. Use for 'rebase with latest develop', 'rebase on main', 'restack', 'rebase #N and repush', 'is this PR still worth rebasing', or /nick:restack <PRs or branches>."
 ---
 
 # Restack
@@ -49,6 +49,19 @@ Dirty tree → `git stash push -u -m restack` first, restore at the end, and say
 
 If `git merge-base --is-ancestor origin/$BASE HEAD` succeeds, the branch is already on the latest
 base. Say so and stop. Nothing to do is a valid outcome.
+
+### Is it still worth rebasing?
+
+Check this when the branch's newest own commit (`git log -1 --format=%ar origin/$BASE..HEAD`) is
+over 30 days old, or the user asks. Skip it for a stack unless asked. A clean rebase doesn't prove the change still belongs, so
+answer each question against the current base, with one line of evidence: Is it already solved there?
+Did the APIs it calls move? Would it give an invariant a second owner? Did the base delete this code
+on purpose? Would it bring back behavior the base removed? Is it still worth its cost?
+
+Then one verdict. **MODERNIZE**: rebase as planned. **REWORK**: the idea stands, the diff doesn't.
+Stop before the rebase and say what to redo. **CLOSE**: recommend closing the PR. Age alone isn't a
+reason to close, and effort already spent isn't a reason to keep. On REWORK or CLOSE, stop and
+report. Never close a PR yourself.
 
 ## 3. Rebase
 
@@ -99,6 +112,14 @@ After the last conflict, run the repo's fast check over what you touched — typ
 files, run the test file next to them. A rebase that compiles is the only evidence the resolutions
 held. Report the result either way; don't skip this because the conflicts looked trivial.
 
+Before pushing, compare the replay with what you started from:
+`git range-diff origin/$BASE <sha from step 2> HEAD`. For a stack, per branch, while
+the `origin/` refs still hold the old stack:
+`git range-diff origin/<parent>..origin/<branch> <parent>..<branch>`. For the bottom branch,
+`<parent>` is `origin/$BASE` on both sides. Confirm nothing you meant to keep
+vanished and nothing the base removed came back. Name any commit with no partner and why. Step 7
+reads this same output to carry a verdict forward.
+
 ## 6. Push
 
 `--force-with-lease`, never bare `--force`. A rejected lease means someone else moved the branch:
@@ -119,10 +140,12 @@ it in the report.
 Single branch: base, commits replayed, conflicts and how each was resolved, new SHA, push status.
 Stack: a table — PR, old base, new base, conflicts resolved, pushed SHA.
 
-Then the Merge verdict per pushed PR, same shape as `/nick:pr` step 9 (SAFE TO MERGE | SAFE WITH CAVEAT | NOT SAFE, regression surface, not checked, post-merge, revertable). For 2+ PRs, the stack table `| PR | What it does | Impact | Merge verdict | Human review? |` in merge order. A replay that `git range-diff` shows identical carries the prior verdict forward by name and adds `Not checked: CI on <new sha>` until it is green; a replay with conflict resolutions re-derives it and says `Verified by: <n> independent agents | single pass`. "Safe to merge? no regressions?" is the next message otherwise.
+Then the Merge verdict per pushed PR, same shape as `/nick:pr` step 9 (SAFE TO MERGE | SAFE WITH CAVEAT | NOT SAFE, regression surface with its `read`/`traced`/`ran`/`live` tag, not checked, post-merge, revertable). For 2+ PRs, the stack table `| PR | What it does | Impact | Merge verdict | Human review? |` in merge order. A replay that `git range-diff` shows identical carries the prior verdict forward by name and adds `Not checked: CI on <new sha>` until it is green; a replay with conflict resolutions re-derives it and says `Verified by: <n> independent agents | single pass`. "Safe to merge? no regressions?" is the next message otherwise.
 
 ## Rules
 
+- A restack authorizes rebasing and `--force-with-lease` pushing the target branches, and retargeting
+  a child PR whose parent merged. It doesn't authorize merging, closing, changing any other base, or growing scope.
 - Never amend commit messages during a restack. A restack moves commits; it doesn't rewrite them.
 - Never add an issue or PR number to a commit subject or body (see CLAUDE.md Git rules).
 - Never `git add .` or `git add -A` while resolving — name the conflicted files.
