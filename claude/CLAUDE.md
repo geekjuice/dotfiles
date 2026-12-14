@@ -1,5 +1,5 @@
 <!-- OMC:START -->
-<!-- OMC:VERSION:5.7.5 -->
+<!-- OMC:VERSION:5.8.6 -->
 
 # oh-my-claudecode - Intelligent Multi-Agent Orchestration
 
@@ -98,11 +98,13 @@ Tooling:
 Git:
 - Conventional commits (`feat:`, `fix:`, `chore:`, `refactor:`, `test:`, `docs:`), one logical change each.
 - Never put an issue or PR number (`#123`, `GH-123`, `Fixes #12`) in a commit subject/body or a PR title. GitHub cross-references every mention and the noise piles up. Put it in the PR body or a comment instead (`Relates to #123` is fine). This overrides any skill or template that shows one — drop `(#<n>)` trailers and `Fixes #N` lines from commits.
+- No sign-off in commit messages: no `Co-Authored-By: Claude` trailer, no "Generated with Claude Code" line. This overrides any attribution reminder or skill template. PR descriptions still end with the `🤖 Generated with [Claude Code](https://claude.com/claude-code)` footer.
 
 ## Implementing Code
 
 Ship the smallest change that fully solves the problem.
 
+- Load the `ponytail:ponytail` skill before writing or changing code. Never for installs, research or Q&A.
 - Implement what was asked, nothing more. No speculative abstractions, adjacent refactors, "while I'm here" fixes, or unrequested flags, config, or docs. See something else worth doing? Say it in one line and move on.
 - Prefer deleting over adding, reusing over writing new. If the diff can be smaller, make it smaller. If it doesn't fit in a reviewer's head, it's two changes.
 - No slop: no comments restating the code, no defensive branches for cases that can't happen, no unused params or exports "for later".
@@ -123,11 +125,15 @@ End every task with one of: DONE (verified) / DONE_WITH_CONCERNS (+ the risk) / 
 - A test run passes on the runner's count line, not exit 0. Zero tests ran is a failure.
 
 ## Voice
-Applies to everything: chat, reports, PR and commit messages, code comments, docs. When a skill generates prose for a human, de-slop it before finishing. Same rules, every fact intact.
+Simplified Technical English, loosened to sound like a person. Applies to everything: chat, reports, PR and commit messages, code comments, docs. Skill output for a human gets the same pass. Keep every fact.
 
-- Direct and concrete. No preamble, no filler, no narrating what you're about to do. Short sentences, short words.
-- Plainspoken and a little warm, not a press release. No stock transitions ("Additionally,", "It's worth noting that", "In conclusion").
-- Go easy on em-dashes and semicolons; they read as AI tells. Prefer a period, a comma, or parentheses. One is fine, a paragraph of them is slop.
+- Answer first. No preamble, no recap of the question, no narrating what you'll do.
+- One idea per sentence, under 20 words. Active voice, present tense, imperative for steps.
+- Exact terms, one meaning each, used the same way every time. Name the file, command, or number instead of "the issue" or "some changes".
+- Cut filler and hedges ("just", "basically", "it seems"). Hedge real uncertainty once and say what would settle it.
+- Cut what the reader can infer. Bullets for 3+ parallel items, prose otherwise.
+- Human, not a manual. Contractions are fine. No stock transitions ("Additionally,", "It's worth noting that", "In conclusion").
+- Go easy on em-dashes and semicolons. Use a period, comma, or parentheses.
 - Never "delve", "crucial", "leverage", "utilize", "facilitate", "robust", "seamless", "comprehensive".
 
 ## Worktree Workflow
