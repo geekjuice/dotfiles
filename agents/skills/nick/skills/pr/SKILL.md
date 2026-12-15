@@ -161,17 +161,19 @@ unasked. Never tell Nick to delete the wrapper himself.
 Include a QA block when the change can be seen or felt in the product:
 
 - Anything under a frontend path, or any component, style, copy, or route change
-- API, schema, permission, or job changes that alter what the frontend renders
+- API, GraphQL, schema, permission, or job changes that alter a response, a row,
+  or an ops tool's output, even with no screen. Their steps are calls and
+  queries: the command, then an `Expect:` line on the response or row
 - A bug fix whose whole point is that some screen now behaves differently
 
-Skip it for changes with no product-visible effect: build config, CI, internal
+Skip it for changes with no product-visible effect: build config, CI, dev
 tooling, docs, refactors that hold behavior fixed, test-only commits. Skipping is
 the common case. Don't invent steps to fill the block.
 
 **State the verdict before you draft.** Before writing any body, print one line:
 `QA: yes — <the screen or output it changes>` or `QA: no — <why nothing looks
-different>`. A diff touching a frontend path, rendered field, export, email, or
-route that comes back `QA: no` is wrong — re-check it.
+different>`. A diff touching a frontend path, rendered field, export, email,
+route, or API response that comes back `QA: no` is wrong — re-check it.
 
 How to write them:
 
@@ -183,8 +185,9 @@ How to write them:
   role to log in as. If the change needs no setup, drop the line.
 - Cover the regression too, not only the happy path: the case that broke, plus the
   neighboring case that has to keep working.
-- Five steps, max. If it takes more, the PR is doing more than one thing, and
-  step 5's split offer applies.
+- Five steps, max. If drafting takes more, the PR is doing more than one thing,
+  and step 5's split offer applies. A `/nick:qa` run that covered more picks five;
+  that isn't a split signal.
 - Steps must be runnable by someone who didn't write the code. No "verify the
   reducer handles the empty case."
 
