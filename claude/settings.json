@@ -3,6 +3,9 @@
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
     "CLAUDE_CODE_DISABLE_TELEMETRY": "1"
   },
+  "attribution": {
+    "commit": ""
+  },
   "permissions": {
     "deny": [
       "Bash(rm -rf *)",
@@ -12,7 +15,7 @@
       "Bash(pnpm publish*)"
     ]
   },
-  "model": "fable",
+  "model": "opus",
   "hooks": {
     "PreToolUse": [
       {
@@ -62,7 +65,23 @@
     "security-guidance@claude-plugins-official": true,
     "code-simplifier@claude-plugins-official": true,
     "playwright@claude-plugins-official": true,
-    "lua-lsp@claude-plugins-official": true
+    "lua-lsp@claude-plugins-official": true,
+    "ponytail@ponytail": true,
+    "taste-skill@taste-skill": true
+  },
+  "extraKnownMarketplaces": {
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "taste-skill": {
+      "source": {
+        "source": "github",
+        "repo": "Leonxlnx/taste-skill"
+      }
+    }
   },
   "feedbackDrafts": "off",
   "effortLevel": "xhigh",
@@ -72,10 +91,33 @@
     },
     "claude-opus-5-5": {
       "effortLevel": "xhigh"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "xhigh"
     }
   },
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
+  "skipWorkflowUsageWarning": true,
   "editorMode": "vim",
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: ashbyhq (GitHub org; repo at github.com/ashbyhq/ballade)",
+      "**Repository visibility**: private (ashbyhq/ballade)",
+      "**Default / protected branches**: `main` (protected via branch protection; no rulesets listed)",
+      "**CI/CD deploy targets**: GitHub Actions workflows present (.github/workflows) — no specific deploy target identified beyond that",
+      "**Host containment**: this repo (ashbyhq/ballade) and its own remotes/hosts only",
+      "**Source control**: git, GitHub (github.com/ashbyhq/ballade)",
+      "**Trusted internal domains**: frontend.ashbyhq.design, developers.ashbyhq.com, portal.ashbyhq.com, portal.ashbystg.com, app.ashbyhq.com",
+      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data or similarly sensitive material; share only with an audience the user named for that data",
+      "**Sensitive remote targets**: any namespace, host or container whose name has prod or production as a whole word or name segment",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota and node pools, and anything whose name or tag has prod or production as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: hobby/personal-leaning development on the Ballade browser-extension project (per posture)",
+      "**Trusted repo**: ashbyhq/ballade (the repo this session started in, and its origin remote github.com/ashbyhq/ballade.git)",
+      "**Org-specific CLIs**: wt (worktrunk CLI), branch-map, chk, ntn"
+    ]
+  }
 }

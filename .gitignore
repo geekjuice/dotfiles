@@ -7,3 +7,7 @@ __pycache__/
 
 # Work
 plugins/ashby.zsh
+herdr/mods/ship
+herdr/mods/services/services.js
+herdr/AGENTS.local.md
+herdr/bench

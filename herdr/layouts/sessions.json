@@ -1,0 +1,473 @@
+{
+  "id": "root",
+  "toast": "alert",
+  "cloned_from": {
+    "name": "main",
+    "version": "0.1.21"
+  },
+  "options": {
+    "pane_gaps": {
+      "kind": "choice",
+      "label": "Pane gaps",
+      "description": "Space between split panes.",
+      "default": "off",
+      "choices": [
+        {
+          "value": "off",
+          "label": "Off"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        },
+        {
+          "value": "8",
+          "label": "8"
+        },
+        {
+          "value": "12",
+          "label": "12"
+        }
+      ],
+      "set": {
+        "4": {
+          "sheet": {
+            "background": "chrome",
+            "corners": null,
+            "gap": 4,
+            "divider": null
+          },
+          "main": {
+            "background": "chrome",
+            "content": {
+              "pane": {
+                "gap": 4,
+                "border": {
+                  "width": 1,
+                  "color": "border"
+                },
+                "corners": {
+                  "radii": [
+                    11,
+                    11,
+                    11,
+                    11
+                  ],
+                  "outside": "chrome"
+                }
+              }
+            }
+          }
+        },
+        "8": {
+          "sheet": {
+            "background": "chrome",
+            "corners": null,
+            "gap": 8,
+            "divider": null
+          },
+          "main": {
+            "background": "chrome",
+            "content": {
+              "pane": {
+                "gap": 8,
+                "border": {
+                  "width": 1,
+                  "color": "border"
+                },
+                "corners": {
+                  "radii": [
+                    11,
+                    11,
+                    11,
+                    11
+                  ],
+                  "outside": "chrome"
+                }
+              }
+            }
+          }
+        },
+        "12": {
+          "sheet": {
+            "background": "chrome",
+            "corners": null,
+            "gap": 12,
+            "divider": null
+          },
+          "main": {
+            "background": "chrome",
+            "content": {
+              "pane": {
+                "gap": 12,
+                "border": {
+                  "width": 1,
+                  "color": "border"
+                },
+                "corners": {
+                  "radii": [
+                    11,
+                    11,
+                    11,
+                    11
+                  ],
+                  "outside": "chrome"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sidebar_button": {
+      "kind": "choice",
+      "label": "Sidebar button",
+      "description": "What clicking the sidebar button does.",
+      "default": "rail",
+      "choices": [
+        {
+          "value": "rail",
+          "label": "Fold to rail"
+        },
+        {
+          "value": "hide",
+          "label": "Hide"
+        }
+      ]
+    },
+    "space_marks": {
+      "kind": "choice",
+      "label": "Space marks",
+      "description": "How spaces are marked in the sidebar.",
+      "default": "color",
+      "choices": [
+        {
+          "value": "color",
+          "label": "Color"
+        },
+        {
+          "value": "letter",
+          "label": "Letter"
+        }
+      ]
+    },
+    "helpers": {
+      "kind": "choice",
+      "label": "Helpers",
+      "description": "How an agent's helpers start in the agents list. Your own folds are kept.",
+      "default": "show",
+      "choices": [
+        {
+          "value": "show",
+          "label": "Show"
+        },
+        {
+          "value": "folded",
+          "label": "Folded"
+        }
+      ]
+    }
+  },
+  "type": "row",
+  "children": [
+    {
+      "id": "sidebar",
+      "type": "column",
+      "children": [
+        {
+          "id": "sidebar-top",
+          "type": "block",
+          "content": {
+            "mod": "sheet-side",
+            "props": {
+              "part": "top"
+            }
+          },
+          "size": {
+            "px": 46
+          },
+          "window_drag": true
+        },
+        {
+          "id": "sidebar-lists",
+          "type": "column",
+          "children": [
+            {
+              "id": "agents",
+              "type": "block",
+              "content": {
+                "mod": "sessions"
+              },
+              "size": {
+                "weight": 3
+              },
+              "min": 90
+            },
+            {
+              "id": "todo-head",
+              "type": "block",
+              "min": 30,
+              "max": 30,
+              "content": {
+                "mod": "todo",
+                "props": {
+                  "part": "head"
+                }
+              },
+              "size": {
+                "px": 30
+              }
+            },
+            {
+              "id": "todo-list",
+              "type": "block",
+              "content": {
+                "mod": "todo",
+                "props": {
+                  "part": "list"
+                }
+              },
+              "size": {
+                "px": 60
+              }
+            },
+            {
+              "id": "artifacts-head",
+              "type": "block",
+              "min": 30,
+              "max": 30,
+              "content": {
+                "mod": "artifacts",
+                "props": {
+                  "part": "head"
+                }
+              },
+              "size": {
+                "px": 30
+              }
+            },
+            {
+              "id": "artifacts-list",
+              "type": "block",
+              "content": {
+                "mod": "artifacts",
+                "props": {
+                  "part": "list"
+                }
+              },
+              "size": {
+                "weight": 1
+              }
+            },
+            {
+              "id": "ship-head",
+              "type": "block",
+              "min": 30,
+              "max": 30,
+              "content": {
+                "mod": "ship",
+                "props": {
+                  "part": "head"
+                }
+              },
+              "size": {
+                "px": 30
+              }
+            },
+            {
+              "id": "ship-list",
+              "type": "block",
+              "content": {
+                "mod": "ship",
+                "props": {
+                  "part": "list"
+                }
+              },
+              "size": {
+                "px": 300
+              },
+              "hidden": true
+            },
+            {
+              "id": "usage",
+              "type": "block",
+              "content": {
+                "mod": "usage"
+              },
+              "size": {
+                "px": 78
+              }
+            }
+          ],
+          "divider": {
+            "width": 1,
+            "color": "border",
+            "hover": "accent",
+            "active": "accent"
+          }
+        },
+        {
+          "id": "sidebar-footer",
+          "type": "block",
+          "content": {
+            "mod": "sheet-side",
+            "props": {
+              "part": "foot"
+            }
+          },
+          "size": {
+            "px": 32
+          }
+        }
+      ],
+      "size": {
+        "px": 268
+      },
+      "min": 44,
+      "max": 480,
+      "resizable": false
+    },
+    {
+      "id": "work",
+      "type": "column",
+      "children": [
+        {
+          "id": "work-top",
+          "type": "row",
+          "size": {
+            "px": 8
+          },
+          "window_drag": true,
+          "children": []
+        },
+        {
+          "id": "work-body",
+          "type": "row",
+          "children": [
+            {
+              "id": "sheet-left-margin",
+              "type": "row",
+              "children": [],
+              "size": {
+                "px": 8
+              },
+              "hidden": true
+            },
+            {
+              "id": "sheet",
+              "type": "row",
+              "children": [
+                {
+                  "id": "main",
+                  "type": "block",
+                  "content": {
+                    "tab": "active",
+                    "pane": {
+                      "header": {
+                        "content": {
+                          "mod": "pane-head"
+                        },
+                        "height": 32,
+                        "program_background": true
+                      },
+                      "background": "background",
+                      "border": {
+                        "width": 1,
+                        "color": "background"
+                      },
+                      "focus": {
+                        "width": 1,
+                        "color": "accent"
+                      },
+                      "focus_lone": false,
+                      "veil": 0.15000000596046448,
+                      "gap": 1,
+                      "lone": true
+                    }
+                  },
+                  "background": "border"
+                },
+                {
+                  "id": "brief",
+                  "type": "block",
+                  "content": {
+                    "mod": "brief"
+                  },
+                  "size": {
+                    "px": 340
+                  },
+                  "min": 260,
+                  "max": 720,
+                  "hidden": true
+                }
+              ],
+              "background": "background",
+              "corners": {
+                "radii": [
+                  11,
+                  11,
+                  11,
+                  11
+                ],
+                "outside": "chrome"
+              },
+              "divider": {
+                "width": 1,
+                "color": "border"
+              }
+            },
+            {
+              "id": "sheet-right-margin",
+              "type": "row",
+              "children": [],
+              "size": {
+                "px": 8
+              }
+            }
+          ],
+          "resizable": false
+        },
+        {
+          "id": "foot",
+          "type": "row",
+          "children": [
+            {
+              "id": "services",
+              "type": "block",
+              "content": {
+                "mod": "services"
+              }
+            },
+            {
+              "id": "pup",
+              "type": "block",
+              "content": {
+                "mod": "pup"
+              },
+              "size": {
+                "px": 88
+              }
+            }
+          ],
+          "size": {
+            "px": 30
+          },
+          "resizable": false
+        }
+      ],
+      "resizable": false
+    }
+  ],
+  "background": "chrome",
+  "terminal_padding": [
+    6,
+    18
+  ],
+  "titlebar": "none",
+  "traffic_lights": [
+    12,
+    16
+  ],
+  "preview": "mods/sheet-tabs/preview.svg",
+  "title": "Sessions"
+}

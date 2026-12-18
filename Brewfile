@@ -1,5 +1,4 @@
 # Core cask packages
-cask "arc"
 cask "bitwarden"
 cask "claude-code@latest"
 cask "cleanshot"

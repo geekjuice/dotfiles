@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""herdr-save: copy my own Herdr files between the app's folder and ~/.dotfiles/herdr.
+
+  herdr-save             save:    ~/.config/herdr-app -> ~/.dotfiles/herdr
+  herdr-save --restore   restore: ~/.dotfiles/herdr -> ~/.config/herdr-app  (new Mac: open Herdr once first)
+  herdr-save --dry       with either: list what would be copied, copy nothing
+
+Mine is what Herdr did not ship (installed.json lists what it did): my mods, my layouts, keys,
+settings and notes. Herdr's own state (view.json, shared.json, data/, layouts/.state/) and the
+type file it writes into every mod stay behind. Nothing is deleted on either side, so a file
+removed from a mod has to be removed from the saved copy by hand.
+"""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+APP = Path.home() / ".config/herdr-app"
+SAVED = Path.home() / ".dotfiles/herdr"
+FILES = ["keys.json", "settings.json", "programs.json", "AGENTS.local.md", "move-to-herdr.sh"]
+NEVER = ["gpui-kit.d.ts", "__pycache__", ".state", "*.error", ".DS_Store"]
+
+
+def main():
+    flags = set(sys.argv[1:])
+    if flags - {"--restore", "--dry"}:
+        sys.exit(__doc__)
+    listed = APP / "installed.json"
+    if not listed.exists():
+        sys.exit(f"{listed} is missing: open Herdr once, then run this again.")
+    # A shipped layout is listed as "layout:<name>" and its files are layouts/<name>.*
+    shipped = [
+        f"/layouts/{name.removeprefix('layout:')}.*" if name.startswith("layout:") else f"/mods/{name}/"
+        for name in json.loads(listed.read_text())
+    ]
+    src, dst = (SAVED, APP) if "--restore" in flags else (APP, SAVED)
+    subprocess.run(
+        [
+            "rsync",
+            "--archive",
+            "--verbose",
+            *(["--dry-run"] if "--dry" in flags else []),
+            *(f"--exclude={skip}" for skip in NEVER + shipped),
+            "--include=/mods/",
+            "--include=/layouts/",
+            *(f"--include=/{name}" for name in FILES),
+            "--exclude=/*",
+            f"{src}/",
+            f"{dst}/",
+        ],
+        check=True,
+    )
+
+
+if __name__ == "__main__":
+    main()

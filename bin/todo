@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""todo: add to the Todo list in Herdr's sidebar, from any terminal.
+
+  todo merge this tomorrow    add it; in a Herdr terminal it is linked to that session
+                              a day or an hour in the words (tomorrow, fri, at 3pm, in 2h)
+                              is when Herdr reminds about it
+  todo                        list what is left
+  todo --mine                 list what is left for this session, with ids
+  todo --done dog food        mark done the one left with those words, or that id
+  todo --done                 mark done this session's todo, when it has one left
+
+The list is ~/.config/herdr-todo/todo.json. Herdr's Todo strip (mods/todo) shows it, marks
+things done and deletes them.
+"""
+import json
+import os
+import secrets
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+FILE = Path(os.environ.get("TODO_FILE") or Path.home() / ".config/herdr-todo/todo.json")
+
+
+def read():
+    if not FILE.exists():
+        return []
+    try:
+        items = json.loads(FILE.read_text())
+    except ValueError:
+        items = None
+    if not isinstance(items, list):
+        sys.exit(f"{FILE} could not be read as a list. Fix it by hand: nothing was changed.")
+    return items
+
+
+def write(items):
+    FILE.parent.mkdir(parents=True, exist_ok=True)
+    # Written beside the file, then moved over it, so nothing ever reads half a list.
+    handle, beside = tempfile.mkstemp(dir=FILE.parent, prefix=".todo-")
+    with os.fdopen(handle, "w") as out:
+        out.write(json.dumps(items, indent=2, ensure_ascii=False) + "\n")
+    os.replace(beside, FILE)
+
+
+def line(item):
+    return str(item["text"]) + (f"  ({item['session']})" if item.get("session") else "")
+
+
+def close(items, left, mine, ask):
+    if ask:
+        found = [item for item in left if item.get("id") == ask] or [item for item in left if ask.lower() in str(item["text"]).lower()]
+        none = f'Nothing left matches "{ask}".'
+    else:
+        found = mine
+        none = "No todo is left for this session. Say which: todo --done <its words>"
+    if not found:
+        sys.exit(none)
+    if len(found) > 1:
+        sys.exit("\n".join(["Several are left. Say more of its words, or its id:", *(f"- {item['id']}  {line(item)}" for item in found)]))
+    found[0]["done"] = int(time.time() * 1000)
+    write(items)
+    print(f"Done: {found[0]['text']}")
+
+
+def main():
+    words = sys.argv[1:]
+    if words and words[0] in ("-h", "--help"):
+        sys.exit(__doc__)
+    items = read()
+    left = [item for item in items if not item.get("done")]
+    terminal = os.environ.get("HC_TERMINAL_ID")
+    mine = [item for item in left if terminal and item.get("terminal") == terminal]
+    if words and words[0] == "--done":
+        return close(items, left, mine, " ".join(words[1:]).strip())
+    if words == ["--mine"]:
+        if not terminal:
+            sys.exit("Not in a Herdr terminal: no todo is linked here.")
+        for item in mine:
+            print(f"- {item['id']}  {item['text']}")
+        if not mine:
+            print("Nothing to do here.")
+        return
+    if not words:
+        for item in left:
+            print(f"- {line(item)}")
+        if not left:
+            print("Nothing to do.")
+        return
+    text = " ".join(words).strip()
+    item = {"id": secrets.token_hex(4), "text": text, "added": int(time.time() * 1000), "done": None}
+    if terminal:
+        item["terminal"] = terminal
+    write(items + [item])
+    print(f"Added: {text}" + (" (linked to this session)" if terminal else ""))
+
+
+if __name__ == "__main__":
+    main()

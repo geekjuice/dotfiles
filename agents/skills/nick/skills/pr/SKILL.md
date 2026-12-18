@@ -57,6 +57,8 @@ Create a pull request using the `gh` CLI (not the GitHub MCP tools). Default to 
 
    If this pass changes files, commit and re-push before drafting. Skip the whole step only if the user says the diff is final.
 
+5b. Review the diff in one fresh `general-purpose` agent, never a fork or this context: an author can't approve their own work. Give it the worktree path and `git diff "$BASE"...HEAD`, not this session's conclusions, and have it run `ponytail:ponytail-review` with the Skill tool. Fix each real finding, commit and re-push before drafting. Name the rest in chat, one line each. A "the diff is final" from the user skips step 5, not this one. Skip it only when a review already ran on this exact diff, or the user says to.
+
 6. Analyze ALL commits on the branch (not just the latest) and draft the PR:
 
 ```
